@@ -3,6 +3,14 @@
 O Otavix Launcher mostra este arquivo na página "Novidades" do jogo. Cada atualização tem um título
 "## <data> · <versão>" e o texto em português (### pt), inglês (### en) e espanhol (### es). As mais novas ficam em cima.
 
+## 01/12/2026 · 0.4.24
+### pt
+- **Linux (beta):** o port pode ser gerado no Linux com `scripts/linux/gerar.sh --iso <a sua ISO>` (as mesmas etapas do gerar.ps1; as ferramentas de compilação são baixadas na primeira vez) e roda pelo Proton com `jogar.sh`. No Windows nada muda.
+### en
+- **Linux (beta):** the port can be generated on Linux with `scripts/linux/gerar.sh --iso <your ISO>` (the same steps as gerar.ps1; the build tools are downloaded the first time) and runs through Proton with `jogar.sh`. Nothing changes on Windows.
+### es
+- **Linux (beta):** el port se puede generar en Linux con `scripts/linux/gerar.sh --iso <tu ISO>` (los mismos pasos del gerar.ps1; las herramientas de compilación se descargan la primera vez) y se ejecuta con Proton mediante `jogar.sh`. En Windows no cambia nada.
+
 ## 28/11/2026 · 0.4.23
 ### pt
 - **Motor PS2 0.1.38:** prepara o port para o Linux (Steam Deck e outros, pelo Proton): o save state funciona pelo Proton (lá o estado é gravado sem compressão) e um estado salvo no Windows mostra um aviso em vez de fechar o jogo. No Windows nada muda.
