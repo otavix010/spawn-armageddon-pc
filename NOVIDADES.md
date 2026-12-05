@@ -3,6 +3,17 @@
 O Otavix Launcher mostra este arquivo na página "Novidades" do jogo. Cada atualização tem um título
 "## <data> · <versão>" e o texto em português (### pt), inglês (### en) e espanhol (### es). As mais novas ficam em cima.
 
+## 05/12/2026 · 0.4.26
+### pt
+- **Motor PS2 0.1.39:** corrige um erro do motor nas contas de vetor (VU0) feitas fora da linha principal do jogo: o registrador vf0, que deve valer sempre (0, 0, 0, 1), começava zerado nelas. No Medal of Honor: European Assault isso travava o jogo; a correção vale para todos os ports.
+- **Linux (beta):** o gerador do Linux aceita o executável do jogo numa subpasta do disco.
+### en
+- **PS2 engine 0.1.39:** fixes an engine bug in vector math (VU0) done outside the game's main thread: the vf0 register, which must always be (0, 0, 0, 1), started zeroed there. In Medal of Honor: European Assault this froze the game; the fix applies to every port.
+- **Linux (beta):** the Linux generator accepts the game executable in a subfolder of the disc.
+### es
+- **Motor PS2 0.1.39:** corrige un error del motor en los cálculos de vectores (VU0) hechos fuera del hilo principal del juego: el registro vf0, que siempre debe valer (0, 0, 0, 1), empezaba en cero allí. En Medal of Honor: European Assault esto congelaba el juego; la corrección vale para todos los ports.
+- **Linux (beta):** el generador de Linux acepta el ejecutable del juego en una subcarpeta del disco.
+
 ## 02/12/2026 · 0.4.25
 ### pt
 - **Pasta no lugar da ISO:** se você escolher uma pasta, o gerador usa a .iso que estiver nela (até 2 níveis abaixo, como o launcher). Sem nenhuma, ele diz o que achou na pasta (ISO compactada, imagem em outro formato, arquivos extraídos do disco, imagem incompleta ou pasta vazia), em português, inglês e espanhol, em vez de um erro genérico. No Linux (`scripts/linux/gerar.sh`) vale o mesmo.

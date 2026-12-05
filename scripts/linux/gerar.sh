@@ -123,7 +123,9 @@ v('ELF_ESTENDIDO', json.dumps(j['elf_estendido']) if j.get('elf_estendido') else
 EOF
 ) || { echo "[gerar] ERRO: jogo/jogo.json ilegível"; exit 1; }
 eval "$JOGO_SH"
-ELF=$T/disc/$J_ELF
+# 03/12: executável numa subpasta do disco (MoH: "MOH4\MOH4RDVD.ELF"): no Linux o caminho local usa "/"
+J_ELF_L=$(printf '%s' "$J_ELF" | tr '\\' /)
+ELF=$T/disc/$J_ELF_L
 
 # ---------------------------------------------------------------------------- pré-requisitos
 prerequisitos() {
@@ -399,13 +401,13 @@ HLE=$T/hle.txt
 elf_estendido() {
     ELF_BASE=$ELF
     [ -n "$J_ELF_ESTENDIDO" ] || return 0
-    local saida=$T/traduzir/$J_ELF.ext esp arq
+    local saida=$T/traduzir/$J_ELF_L.ext esp arq
     esp=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["sha1"])' "$J_ELF_ESTENDIDO")
     if [ -f "$saida" ] && [ "$(sha1_de "$saida")" = "$esp" ]; then ELF_BASE=$saida; return 0; fi
     arq=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["arquivo"])' "$J_ELF_ESTENDIDO")
     [ -f "$T/disc/$arq" ] || falha "falta $arq no disco extraído ($T/disc): gere de novo desde a ISO (--de 2_disco)"
     msg "descomprimindo o código do jogo ($arq) / unpacking the game code / descomprimiendo el código del juego"
-    mkdir -p "$T/traduzir"
+    mkdir -p "$(dirname "$saida")"
     python3 - "$ELF" "$T/disc/$arq" "$saida" "$J_ELF_ESTENDIDO" >> "$LOG" 2>&1 <<'EOF' || { rm -f "$saida"; falha "não deu para descomprimir o código de $arq (veja $LOG)"; }
 import json, struct, sys
 elf = open(sys.argv[1], 'rb').read(); ee = json.loads(sys.argv[4])
@@ -479,7 +481,7 @@ traduzir() {
     if [ -f "$rem" ]; then
         # remendos.txt do jogo ("<endereço hex> <instrução hex>  # comentário"): instruções trocadas só no código traduzido,
         # numa cópia do executável (o do disco fica como está)
-        elfT=$T/traduzir/$J_ELF; mkdir -p "$T/traduzir"
+        elfT=$T/traduzir/$J_ELF_L; mkdir -p "$(dirname "$elfT")"
         python3 - "$ELF_BASE" "$elfT" "$rem" >> "$LOG" 2>&1 <<'EOF' || falha 'remendo fora do executável (jogo/remendos.txt)'
 import struct, sys
 b = bytearray(open(sys.argv[1], 'rb').read())
@@ -617,7 +619,7 @@ fi
 if [ -d "\$STEAM_COMPAT_DATA_PATH/pfx/drive_c" ]; then export WINEPREFIX=\$STEAM_COMPAT_DATA_PATH/pfx; else export WINEPREFIX=\$R/out/wineprefix; fi
 export WINEDEBUG=\${WINEDEBUG:--all}
 export PS2X_CD_IMAGE=\$(z "\$ISO") PS2X_CD_ROOT=\$(z "$raiz")
-${amb}cd "$raiz" && exec "\$W" "\$R/bin/$J_EXE" "\$(z "\$R/trabalho/disc/$J_ELF")" > "\$R/out/jogo.log" 2>&1
+${amb}cd "$raiz" && exec "\$W" "\$R/bin/$J_EXE" "\$(z "\$R/trabalho/disc/$J_ELF_L")" > "\$R/out/jogo.log" 2>&1
 EOF
     chmod +x "$R/jogar.sh"
 }
