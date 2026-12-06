@@ -113,7 +113,7 @@ FPS de jogo, no motor publicado, sem a resolução interna (1x). **Só colocamos
 
 ## Problemas conhecidos
 
-- No motor publicado, o jogo pode **cair por volta dos 25 s ao pular os vídeos**. Já não acontece na build de 09/11 que estamos testando; a correção ainda não foi publicada.
+- Nas versões antigas do port, o jogo podia **cair por volta dos 25 s ao pular os vídeos**. Já está corrigido no motor publicado (nos nossos testes com o motor 0.1.39, pulando os vídeos, o jogo segue normal no Windows e no Linux); se ainda acontecer com você, use "Reportar problema" no launcher.
 - Esta é a **versão europeia (PAL)** apenas (SLES-52326); outras regiões e versões são recusadas pelo gerador, com o motivo.
 
 ## Como gerar
