@@ -4,7 +4,7 @@
     "elf":  "SLES_523.26",
     "cd_root":  "",
     "exe":  "spawn.exe",
-    "icone_capa": "https://thumbnails.libretro.com/Sony%20-%20PlayStation%202/Named_Boxarts/Spawn%20-%20Armageddon%20%28USA%29.png",
+    "icone_capa": "https://otavix-launcher.otavix-launcher-servidor.workers.dev/v1/arquivos/arte/spawn-armageddon/capa.png",
     "iso_sha1":  [
                      "d3aa8683080efa1f188cda33638c3cb46aa1a93d"
                  ],
